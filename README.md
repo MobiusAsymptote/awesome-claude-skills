@@ -153,8 +153,10 @@ Claude Skills are customizable workflows that teach Claude how to perform specif
 
 - [article-extractor](https://github.com/michalparkola/tapestry-skills-for-claude-code/tree/main/article-extractor) - Extract full article text and metadata from web pages.
 - [brainstorming](https://github.com/obra/superpowers/tree/main/skills/brainstorming) - Transform rough ideas into fully-formed designs through structured questioning and alternative exploration.
+- [Clean User-Facing Text](./clean-user-facing-text/) - Cleans finished prose by stripping invisible Unicode and rewriting formulaic wording (including em dashes) while keeping facts and the writer's voice. Self-contained, no network calls. *By [@guillaumemeyer](https://github.com/guillaumemeyer/watermarks-remover)*
 - [Content Research Writer](./content-research-writer/) - Assists in writing high-quality content by conducting research, adding citations, improving hooks, and providing section-by-section feedback.
 - [family-history-research](https://github.com/emaynard/claude-family-history-research-skill) - Provides assistance with planning family history and genealogy research projects.
+- [Humanizer](./humanizer/) - Rewrites AI-sounding text so it reads like the writer without changing what it says. Built on Wikipedia's "Signs of AI writing" guide. *By [@blader](https://github.com/blader)*
 - [Meeting Insights Analyzer](./meeting-insights-analyzer/) - Analyzes meeting transcripts to uncover behavioral patterns including conflict avoidance, speaking ratios, filler words, and leadership style.
 - [NotebookLM Integration](https://github.com/PleasePrompto/notebooklm-skill) - Lets Claude Code chat directly with NotebookLM for source-grounded answers based exclusively on uploaded documents. *By [@PleasePrompto](https://github.com/PleasePrompto)*
 - [Twitter Algorithm Optimizer](./twitter-algorithm-optimizer/) - Analyze and optimize tweets for maximum reach using Twitter's open-source algorithm insights. Rewrite and edit tweets to improve engagement and visibility.
