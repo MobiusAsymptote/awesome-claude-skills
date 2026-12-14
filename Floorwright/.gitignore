@@ -1,0 +1,5 @@
+# XcodeGen generates the project file; don't commit it.
+*.xcodeproj
+xcuserdata/
+DerivedData/
+.build/
