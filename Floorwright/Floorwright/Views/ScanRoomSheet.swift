@@ -9,7 +9,9 @@ struct ScanRoomSheet: View {
     @EnvironmentObject private var store: ProjectStore
     @Environment(\.dismiss) private var dismiss
     @StateObject private var scanner = RoomScanController()
+    @StateObject private var coverage = CoverageTracker()
 
+    @State private var showHeatmap = true
     @State private var captured: CapturedRoom?
     @State private var showingName = false
     @State private var roomName = ""
@@ -25,11 +27,20 @@ struct ScanRoomSheet: View {
                         RoomCaptureContainer(view: scanner.captureView)
                             .ignoresSafeArea()
 
+                        if showHeatmap {
+                            CoverageOverlay(cells: coverage.cells, camera: coverage.camera)
+                                .ignoresSafeArea()
+                        }
+
                         VStack(spacing: 12) {
                             Text(scanner.status)
                                 .padding(.horizontal, 14)
                                 .padding(.vertical, 8)
                                 .background(.ultraThinMaterial, in: Capsule())
+
+                            Toggle("Coverage heatmap", isOn: $showHeatmap)
+                                .toggleStyle(.button)
+                                .tint(.green)
 
                             Button {
                                 scanner.finish()
@@ -67,6 +78,10 @@ struct ScanRoomSheet: View {
                     showingName = true
                 }
                 scanner.start()
+                coverage.start(session: scanner.arSession)
+            }
+            .onDisappear {
+                coverage.stop()
             }
             .alert("Name this room", isPresented: $showingName) {
                 TextField("e.g. Kitchen", text: $roomName)

@@ -15,7 +15,8 @@ This is a first scaffold. It has not been compiled or run yet, because the code 
 | Walls, doors, windows, openings, and objects stored per room | Written |
 | Export: IFC (IFC4, feet, Z-up), DXF plan (feet, north up), STL, Collada | Written |
 | Revit (RVT) | Via IFC: open the IFC in Revit. Native RVT export is not planned. |
-| Live scan overlays: coverage heatmap, object labels, corner/edge markers | Not yet |
+| Live coverage heatmap (red = thin, green = solid), with a toggle | Written, untested on device. Depends on mesh anchors being available through RoomPlan's AR session. |
+| Live scan overlays: object labels, corner/edge markers | Not yet |
 | Doorway auto-detect between rooms | Not yet |
 | Joining rooms into one coordinate system (ARKit world map) | Not yet |
 | GPS building anchor | Not yet |
@@ -63,6 +64,6 @@ Floorwright/
 Order I'd suggest, once the first build works on your device:
 1. Validate RoomPlan results on your own rooms, and check the IFC import in Revit.
 2. Capture the compass heading on the first scan for true north.
-3. Coverage heatmap and corner/edge overlays on the live scan.
+3. Test the coverage heatmap on a device. If no mesh anchors appear, the fallback is depth-based sampling. Then corner/edge overlays on the live scan.
 4. Room-to-room joining with an ARKit world map, then doorway auto-detect.
 5. Area, volume, measurement, and the PDF floor plan.

@@ -17,6 +17,9 @@ final class RoomScanController: NSObject, ObservableObject, RoomCaptureSessionDe
         captureView.captureSession.delegate = self
     }
 
+    /// The ARKit session RoomPlan runs on. Read-only use: don't set its delegate.
+    var arSession: ARSession { captureView.captureSession.arSession }
+
     func start() {
         status = "Walk slowly around the room"
         isScanning = true
